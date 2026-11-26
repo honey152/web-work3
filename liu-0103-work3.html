@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+/* ============ 1. 页面整体：让 .page 居中 ============ */
+body {
+    margin: 0;
+    padding: 40px 16px;
+    background-color: #f3f8fd;
+    text-align: center;
+    font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.9;
+    color: #24333f;
+}
+
+/* ============ 2. 作业指定的 .page（仅背景色按学号末位 3 改为 #E6F3FF） ============ */
+.page {
+    display: inline-block;
+    background-color: #E6F3FF;
+    box-shadow: 0 0 30px rgba(80, 58, 35, 0.25);
+    text-align: left;
+    max-width: 720px;
+}
+
+/* ============ 3. 五个区域的内边距 ============ */
+.sec {
+    padding: 26px 40px 10px 40px;
+}
+.head {
+    padding: 38px 40px 20px 40px;
+}
+
+/* ============ 4. 并集选择器：统一各级标题 ============ */
+h1, h2, h3, h4, h5, h6 {
+    font-family: "KaiTi", "STKaiti", "Microsoft YaHei", serif;
+    color: #1b4b6b;
+    line-height: 1.5;
+    margin: 0 0 14px 0;
+    font-weight: bold;
+}
+h1 {
+    font-size: 25px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+h2 {
+    font-size: 22px;
+    letter-spacing: 1px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #b8d8f0;
+}
+h3 {
+    font-size: 19px;
+    letter-spacing: 1px;
+}
+h4 {
+    font-size: 17px;
+}
+h5 {
+    font-size: 15px;
+}
+h6 {
+    font-size: 14px;
+    color: #5b7a93;
+}
+
+/* ============ 5. 段落 ============ */
+p {
+    margin: 0 0 14px 0;
+}
+.sub {
+    font-size: 14px;
+    letter-spacing: 4px;
+    color: #5b7a93;
+    margin: 0;
+}
+
+/* ============ 6. 伪元素 p::first-letter / div::first-line ============ */
+p::first-letter {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #1b4b6b;
+}
+div::first-line {
+    letter-spacing: 1px;
+    color: #34536b;
+}
+
+/* ============ 7. ID 选择器：重要提示要强调 ============ */
+p#intro {
+    font-size: 18px;
+    font-weight: bold;
+    color: #b4311f;
+    background-color: #fdf0ea;
+    border-left: 6px solid #e08a63;
+    padding: 12px 18px;
+    margin-top: 18px;
+}
+
+/* ============ 8. 表格 ============ */
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 8px 0 18px 0;
+    font-size: 15px;
+    background-color: #ffffff;
+}
+th, td {
+    border: 1px solid #a9cde9;
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+}
+th {
+    background-color: #cfe6f8;
+    color: #143d5a;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+tr:nth-child(even) td {
+    background-color: #f6fbff;
+}
+
+/* ============ 9. 后代选择器：div 里 table 里的超级链接 ============ */
+div table a {
+    color: #8a5a2b;
+    text-decoration: none;
+    border-bottom: 1px dashed #d0a878;
+}
+
+/* ============ 10. 链接伪类 ============ */
+a:link {
+    color: #1f5fa8;
+    text-decoration: none;
+}
+a:visited {
+    color: #7a5aa0;
+}
+a:hover {
+    color: #c0392b;
+    text-decoration: underline;
+}
+a:active {
+    color: #e08a00;
+}
+
+/* ============ 11. 带类名的链接 ============ */
+a.red {
+    color: #c0392b;
+    font-weight: bold;
+    border-bottom: 2px solid #c0392b;
+    padding-bottom: 2px;
+}
+a.blue {
+    color: #1f5fa8;
+    font-weight: bold;
+    border-bottom: 2px solid #1f5fa8;
+    padding-bottom: 2px;
+}
+a.red:hover, a.blue:hover {
+    text-decoration: none;
+    opacity: 0.75;
+}
+.links a {
+    margin-right: 28px;
+}
+
+/* ============ 12. 底部公告区 ============ */
+.notice {
+    padding: 20px 40px 26px 40px;
+    background-color: #fdfaf1;
+    border-top: 3px dashed #dcc7a3;
+    font-size: 14px;
+    color: #6b5334;
+}
+.notice p {
+    margin: 0 0 10px 0;
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+    <!-- ① 顶部标题区 -->
+    <div class="sec head">
+        <h1>手工书皮制作工作坊 · Handmade Book Cover</h1>
+        <p class="sub">书艺手工社 · 2026 秋季招新专场</p>
+    </div>
+
+    <!-- ② 活动介绍区 -->
+    <div class="sec">
+        <h2 id="intro">关于这场工作坊</h2>
+        <p>一张牛皮纸、一根亚麻线、一把骨刀，就是这次招新活动的全部起点。书艺手工社今年把招新的第一场活动做成了开放工作坊：不讲理论，直接动手，两个小时里你要独立完成一本属于自己的精装书皮。</p>
+        <p>我们相信 craft 是一种慢下来的手艺。量纸、裁边、压折痕、包角、锁线，每一步都有社里的学长学姐带着做，做坏了也不要紧，纸是最宽容的材料。活动结束后，这本带着你手温的书皮可以直接套在你常用的课本或笔记本上。</p>
+        <p>不需要任何基础，工具和材料由社团统一准备，你只需要带上一点耐心。做完的书皮可以带走，也可以留在社里的作品墙上，参加学期末的手工作品展。</p>
+        <p id="intro">重要提示：请提前十分钟到场签到，迟到超过二十分钟将不再安排独立工位；现场禁止使用自带美工刀，裁切工具由工作坊统一发放并回收。</p>
+    </div>
+
+    <!-- ③ 活动报名信息表格区 -->
+    <div class="sec">
+        <h3>本次工作坊材料清单（每人一份）</h3>
+        <table>
+            <tr>
+                <th>材料名称</th>
+                <th>规格 / 用途</th>
+                <th>数量</th>
+                <th>参考样例</th>
+            </tr>
+            <tr>
+                <td>牛皮纸</td>
+                <td>A4 加厚 250g，用作书皮主体</td>
+                <td>2 张</td>
+                <td><a href="https://hongchenwusdnu.github.io/bookstore/job4.html">查看样例照片</a></td>
+            </tr>
+            <tr>
+                <td>棉麻布</td>
+                <td>30cm × 40cm，包角与书脊装饰</td>
+                <td>1 块</td>
+                <td>—</td>
+            </tr>
+            <tr>
+                <td>亚麻线</td>
+                <td>手缝锁线用，长约 1.5 米</td>
+                <td>1 卷</td>
+                <td>—</td>
+            </tr>
+            <tr>
+                <td>骨制折纸刀</td>
+                <td>压折痕、包边定型</td>
+                <td>1 把</td>
+                <td>—</td>
+            </tr>
+            <tr>
+                <td>白乳胶</td>
+                <td>速干型，粘合书角与内衬</td>
+                <td>1 瓶</td>
+                <td>—</td>
+            </tr>
+            <tr>
+                <td>装饰压花纸</td>
+                <td>封面点缀，图案随机发放</td>
+                <td>1 包</td>
+                <td>—</td>
+            </tr>
+            <tr>
+                <td>棉质围裙</td>
+                <td>防止胶水与颜料沾到衣物</td>
+                <td>1 条</td>
+                <td>—</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- ④ 页面链接区 -->
+    <div class="sec">
+        <h4>想多了解一点</h4>
+        <div class="links">
+            <a class="red" href="https://hongchenwusdnu.github.io/bookstore/job4.html">查看往期活动照片</a>
+            <a class="blue" href="job3.html">在线咨询活动详情</a>
+        </div>
+    </div>
+
+    <!-- ⑤ 底部公告区 -->
+    <div class="notice">
+        <p>报名时间：11 月 24 日 — 11 月 30 日 18:00<br>本次工作坊限 24 人，报满即止，名单于 12 月 1 日在社团公告栏公布</p>
+        <p>活动地点：图书馆五楼 手工体验坊<br>从东侧电梯上至五楼，出电梯右转，沿走廊走到尽头</p>
+        <p>温馨提示：<br>现场提供围裙、手套与收纳盒，成品可直接带走<br>请勿自带美工刀与胶枪，工具由工作坊统一发放并在结束时回收</p>
+    </div>
+
+</div>
+
+</body>
+</html>
